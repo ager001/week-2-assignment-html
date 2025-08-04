@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        header, main, footer {
+            margin-bottom: 20px;
+        }
+        form {
+            display: grid;
+            gap: 15px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Event Registration</h1>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#form">Register</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>About the Event</h2>
+            <p>Join us for an exciting tech conference featuring workshops, talks, and networking opportunities.</p>
+            
+        </section>
+
+        <section id="schedule">
+            <h2>Event Schedule</h2>
+            <table>
+                <tr>
+                    <th>Time</th>
+                    <th>Session</th>
+                    <th>Speaker</th>
+                </tr>
+                <tr>
+                    <td>09:00 AM</td>
+                    <td>Opening Keynote</td>
+                    <td>Midenga</td>
+                </tr>
+                <tr>
+                    <td>10:30 AM</td>
+                    <td>AI Workshop</td>
+                    <td>Mutanu</td>
+                </tr>
+                <tr>
+                    <td>01:00 PM</td>
+                    <td>Networking Lunch</td>
+                    <td>-</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="form">
+            <h2>Register Now</h2>
+            <form action="/submit" method="post" novalidate>
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required autocomplete="name" pattern="[A-Za-z\s]{2,50}" title="Name should only contain letters and spaces, 2-50 characters">
+
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="example@domain.com" required autocomplete="email">
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+1234567890" autocomplete="tel" pattern="\+?[1-9]\d{1,14}" title="Enter a valid phone number">
+
+                <label for="dob">Date of Birth *</label>
+                <input type="date" id="dob" name="dob" required max="2025-08-04">
+
+                <label for="ticket">Ticket Type *</label>
+                <select id="ticket" name="ticket" required>
+                    <option value="">Select a ticket type</option>
+                    <option value="standard">Standard (kes5000)</option>
+                    <option value="premium">Premium (kes10000)</option>
+                    <option value="vip">VIP (kes20000)</option>
+                </select>
+
+                <label for="diet">Dietary Requirements</label>
+                <textarea id="diet" name="diet" rows="4" placeholder="Enter any dietary restrictions" maxlength="200"></textarea>
+
+                <label for="newsletter">Newsletter Subscription</label>
+                <input type="checkbox" id="newsletter" name="newsletter" checked> Subscribe to our newsletter
+
+                <label for="referral">Referral Code</label>
+                <input type="text" id="referral" name="referral" placeholder="Enter referral code" readonly value="TECH2025">
+
+                <input type="submit" value="Register">
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Contact us at <a href="mailto:info@event.com">info@event.com</a></p>
+        <p>&copy; 2025 Tech Conference. All rights reserved.</p>
+    </footer>
+</body>
+</html>
